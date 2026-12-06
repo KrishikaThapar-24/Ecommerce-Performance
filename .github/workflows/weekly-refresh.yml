@@ -1,0 +1,25 @@
+name: Weekly analytics refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Check dataset availability
+        run: |
+          if [ ! -f data/raw/olist_orders_dataset.csv ]; then
+            echo "Olist CSVs are not committed. Add a secure dataset download step or run locally."
+            exit 1
+          fi
+      - run: python scripts/run_pipeline.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olist-report-outputs
+          path: outputs/
