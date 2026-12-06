@@ -1,0 +1,8 @@
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+openpyxl>=3.1
+python-pptx>=0.6.23
+statsmodels>=0.14
+streamlit>=1.32
+plotly>=5.19
