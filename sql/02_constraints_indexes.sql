@@ -1,0 +1,10 @@
+-- Apply after CSV import and duplicate/null-key validation.
+CREATE INDEX IF NOT EXISTS ix_orders_customer ON raw.orders(customer_id);
+CREATE INDEX IF NOT EXISTS ix_orders_purchase_ts ON raw.orders(order_purchase_timestamp);
+CREATE INDEX IF NOT EXISTS ix_items_order ON raw.order_items(order_id);
+CREATE INDEX IF NOT EXISTS ix_items_product ON raw.order_items(product_id);
+CREATE INDEX IF NOT EXISTS ix_items_seller ON raw.order_items(seller_id);
+CREATE INDEX IF NOT EXISTS ix_payments_order ON raw.order_payments(order_id);
+CREATE INDEX IF NOT EXISTS ix_reviews_order ON raw.order_reviews(order_id);
+CREATE INDEX IF NOT EXISTS ix_customers_state ON raw.customers(customer_state);
+CREATE INDEX IF NOT EXISTS ix_sellers_state ON raw.sellers(seller_state);
