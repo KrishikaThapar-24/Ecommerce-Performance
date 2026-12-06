@@ -1,0 +1,8 @@
+GMS (BRL) = SUM('gold_monthly_kpis'[gms_brl])
+Orders = SUM('gold_monthly_kpis'[orders])
+AOV (BRL) = DIVIDE([GMS (BRL)], [Orders])
+Late Delivery Rate = DIVIDE(SUM('gold_monthly_kpis'[late_orders]), SUM('gold_monthly_kpis'[delivered_orders]))
+Average Review Score = AVERAGE('gold_monthly_kpis'[review_score])
+Seller Target = SUM('gold_seller_scorecard'[target_gms_brl])
+Seller Attainment % = DIVIDE(SUM('gold_seller_scorecard'[gms_brl]), [Seller Target])
+Seller RAG = SELECTEDVALUE('gold_seller_scorecard'[rag_status], "Multiple")
