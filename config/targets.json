@@ -1,0 +1,13 @@
+{
+  "seller_gms_target_brl": 10000,
+  "seller_late_delivery_rate_max": 0.1,
+  "seller_review_score_min": 4.0,
+  "forecast_months": 3,
+  "eligible_order_statuses": [
+    "delivered",
+    "shipped",
+    "invoiced",
+    "processing",
+    "approved"
+  ]
+}
